@@ -2,7 +2,11 @@
   home.stateVersion = "25.11";
   home.sessionVariables = variables;
 
-  nixpkgs.overlays = [ inputs.opencode.overlays.default ];
+  nixpkgs.overlays = with inputs; [
+    opencode.overlays.default
+    claude-code.overlays.default
+    antigravity-nix.overlays.default
+  ];
   home.packages = with pkgs; [
     neofetch
     pkgs.nerd-fonts.fira-code
@@ -13,6 +17,8 @@
     ranger
     ripgrep
     opencode
+    claude-code
+    google-antigravity-cli
   ];
 
   fonts.fontconfig.enable = true;

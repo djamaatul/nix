@@ -37,7 +37,7 @@
           extraSpecialArgs = {
             inherit (inputs) nixgl;
             inherit variables;
-            inputs = { inherit (inputs) firefox-addons zen-browser opencode android-nixpkgs; };
+            inputs = { inherit (inputs) firefox-addons zen-browser opencode android-nixpkgs claude-code antigravity-nix; };
           };
           modules = [
             host
@@ -124,6 +124,13 @@
 
     android-nixpkgs = {
       url = "github:tadfisher/android-nixpkgs/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    claude-code.url = "github:sadjow/claude-code-nix";
+
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

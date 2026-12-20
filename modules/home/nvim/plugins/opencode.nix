@@ -16,7 +16,7 @@
     }
 
     OpenCodeTerm = Terminal:new({
-       cmd = string.format("opencode --port %s", port),
+        cmd = "opencode",
         direction = "float",
         close_on_exit = false,
         hidden = true,
@@ -30,46 +30,18 @@
           },
         },
         on_open = function(term)
-
-        pcall(vim.keymap.del, "t", "<c-n>", { buffer = term.bufnr })
-        pcall(vim.keymap.del, "n", "<c-n>", { buffer = term.bufnr })
-
-         vim.keymap.set("n", "<Esc>", function()
-            OpenCodeTerm:close()
-          end, {
-            buffer = term.bufnr,
-            silent = true,
-          })
-
-          vim.cmd("startinsert")
+          pcall(vim.keymap.del, "t", "<c-n>", { buffer = term.bufnr })
+          pcall(vim.keymap.del, "n", "<c-n>", { buffer = term.bufnr })
+          -- pcall(vim.keymap.del, "t", "<Esc>", { buffer = term.bufnr })
         end,
      })
   '';
 
-  opts.autoread = true;
-
   keymaps = [
     {
-      mode = "n";
-      key = "<leader>oo";
+      mode = [ "n" "t" ];
+      key = "<c-o>";
       action = "<cmd>lua OpenCodeTerm:toggle()<CR>";
-    }
-    {
-      mode = [ "n" "x" ];
-      key = "<leader>oa";
-      action = "<cmd>lua require('opencode').ask('@this: ', { submit = true })<CR>";
-    }
-
-    {
-      mode = [ "n" "x" ];
-      key = "<leader>of";
-      action = "<cmd>lua require('opencode').ask('@buffer: ', { submit = true })<CR>";
-    }
-
-    {
-      mode = [ "n" "x" ];
-      key = "<leader>os";
-      action = "<cmd>lua require('opencode').select()<CR>";
     }
   ];
 }

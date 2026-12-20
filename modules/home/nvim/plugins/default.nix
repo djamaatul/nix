@@ -30,6 +30,9 @@
     ./fold.nix
     ./autopairs.nix
     ./treesitter-context.nix
+    ./render-markdown.nix
     ./opencode.nix
+    ./claude.nix
+    ./antigravity.nix
   ];
 }
